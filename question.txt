@@ -1,0 +1,4 @@
+Build a URL shortening service using Express and MongoDB
+POST/shortURL Accept a longURL and return a shortened URL
+GET/:shortId Redirect to the original URL and increment access count
+PATCH/:shortId Allow Updating the long URL or access count.

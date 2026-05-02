@@ -1,0 +1,36 @@
+const express = require('express');
+const mongoose = require('mongoose');
+
+const app = express();
+
+app.use(express.json());
+
+const connectTODB = function connectToDB(){
+    mongoose.connect('whatever is your mongoURI')
+    .then(()=>{
+        console.log('Connected TO Database');
+    })
+}
+
+connectTODB();
+
+app.listen(3000,()=>{
+    console.log('Server is running on port 3000);
+})
+
+const longURL;
+const count;
+app.post('/shortUrl',(req,res)=>{
+    longURL = req.body();
+})
+
+app.get('/:shortId', (req,res)=>{
+    res.redirect(longURL);
+})
+
+app.patch('/:shortId', (req,res)=>{
+    count++;
+})
+
+
+
